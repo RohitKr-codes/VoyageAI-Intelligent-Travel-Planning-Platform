@@ -5,7 +5,6 @@ import { useAuth } from "../context/AuthContext";
 
 function Login() {
   const navigate = useNavigate();
-
   const { login } = useAuth();
 
   const [form, setForm] = useState({
@@ -36,8 +35,7 @@ function Login() {
       navigate("/dashboard");
     } catch (err) {
       alert(
-        err?.response?.data
-          ?.message ||
+        err?.response?.data?.message ||
           "Login Failed"
       );
     } finally {
@@ -48,27 +46,30 @@ function Login() {
   return (
     <div className="auth-page">
 
-      <div className="auth-card">
+      <div className="auth-card premium-auth">
 
-        <h1>
-          Welcome Back
-        </h1>
+        <div className="auth-header">
 
-        <p>
-          Login to continue
-          planning your next
-          adventure.
-        </p>
+          <span className="auth-badge">
+            VoyageAI
+          </span>
 
-        <form
-          onSubmit={
-            handleSubmit
-          }
-        >
+          <h1>
+            Welcome Back
+          </h1>
+
+          <p>
+            Sign in to access your
+            intelligent travel workspace.
+          </p>
+
+        </div>
+
+        <form onSubmit={handleSubmit}>
 
           <input
             type="email"
-            placeholder="Email"
+            placeholder="Email Address"
             value={form.email}
             onChange={(e) =>
               setForm({
@@ -94,24 +95,28 @@ function Login() {
             }
           />
 
-          <button>
+          <button
+            className="auth-btn"
+          >
             {loading
-              ? "Logging In..."
-              : "Login"}
+              ? "Signing In..."
+              : "Sign In"}
           </button>
 
         </form>
 
-        <p>
-          Don't have an account?
+        <div className="auth-footer">
 
-          <Link
-            to="/register"
-          >
-            Register
-          </Link>
+          <p>
+            New here?
+            <Link
+              to="/register"
+            >
+              Create Account
+            </Link>
+          </p>
 
-        </p>
+        </div>
 
       </div>
 

@@ -1,38 +1,54 @@
 import { useState } from "react";
 
 function PackingChecklist() {
-
-  const [items, setItems] =
-    useState([
-      "Passport",
-      "Phone Charger",
-      "Power Bank",
-      "Travel Adapter",
-      "Medicines",
-      "Wallet"
-    ]);
+  const [items] = useState([
+    "Passport",
+    "Phone Charger",
+    "Power Bank",
+    "Travel Adapter",
+    "Medicines",
+    "Wallet",
+    "Travel Insurance",
+    "Headphones",
+  ]);
 
   return (
-    <div className="widget-card">
+    <div className="widget-card premium-widget">
 
-      <h2>
-        Packing Checklist
-      </h2>
+      <div className="widget-header">
 
-      {items.map((item, index) => (
+        <h2>
+          Packing Checklist
+        </h2>
 
-        <label
-          key={index}
-          className="check-item"
-        >
+        <span>
+          Essentials
+        </span>
 
-          <input type="checkbox" />
+      </div>
 
-          {item}
+      <div className="packing-list">
 
-        </label>
+        {items.map(
+          (item, index) => (
+            <label
+              key={index}
+              className="check-item-modern"
+            >
 
-      ))}
+              <input
+                type="checkbox"
+              />
+
+              <span>
+                {item}
+              </span>
+
+            </label>
+          )
+        )}
+
+      </div>
 
     </div>
   );

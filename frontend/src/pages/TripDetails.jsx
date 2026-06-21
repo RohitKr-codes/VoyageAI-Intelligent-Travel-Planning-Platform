@@ -28,14 +28,12 @@ function TripDetails() {
 
   const addActivity = (dayIndex) => {
     const activity = prompt(
-      "Enter Activity"
+      "Enter new activity"
     );
 
     if (!activity) return;
 
-    const updated = {
-      ...trip,
-    };
+    const updated = { ...trip };
 
     updated.itinerary[
       dayIndex
@@ -48,9 +46,7 @@ function TripDetails() {
     dayIndex,
     activityIndex
   ) => {
-    const updated = {
-      ...trip,
-    };
+    const updated = { ...trip };
 
     updated.itinerary[
       dayIndex
@@ -65,17 +61,15 @@ function TripDetails() {
   const regenerateDay = (
     dayIndex
   ) => {
-    const updated = {
-      ...trip,
-    };
+    const updated = { ...trip };
 
     updated.itinerary[
       dayIndex
     ].activities = [
-      "Outdoor Adventure",
-      "Local Hidden Gem",
-      "Photography Spot",
-      "Popular Restaurant",
+      "Scenic Viewpoint Experience",
+      "Local Culinary Discovery",
+      "Outdoor Exploration",
+      "Signature Attraction Visit",
     ];
 
     setTrip(updated);
@@ -93,16 +87,24 @@ function TripDetails() {
         }
       );
 
-      alert("Changes Saved");
+      alert(
+        "Trip updated successfully"
+      );
     } catch {
-      alert("Save Failed");
+      alert(
+        "Failed to save changes"
+      );
     } finally {
       setSaving(false);
     }
   };
 
   if (!trip)
-    return <h2>Loading...</h2>;
+    return (
+      <div className="loading-page">
+        Loading Trip...
+      </div>
+    );
 
   return (
     <div className="layout">
@@ -112,103 +114,190 @@ function TripDetails() {
         <Navbar />
 
         <div className="content">
-          <h1>
-            {trip.destination}
-          </h1>
 
-          {trip.itinerary.map(
-            (day, dayIndex) => (
-              <div
-                key={day.day}
-                className="trip-card"
-              >
-                <h2>
-                  Day {day.day}
-                </h2>
+          <div className="trip-header">
 
-                <ul>
-                  {day.activities.map(
-                    (
-                      activity,
-                      activityIndex
-                    ) => (
-                      <li
-                        key={
-                          activityIndex
+            <div>
+
+              <span className="section-tag">
+                DESTINATION
+              </span>
+
+              <h1>
+                {trip.destination}
+              </h1>
+
+              <p>
+                {trip.days} Days •{" "}
+                {trip.budget} Budget
+              </p>
+
+            </div>
+
+            <button
+              className="save-trip-btn"
+              onClick={
+                saveChanges
+              }
+            >
+              {saving
+                ? "Saving..."
+                : "Save Changes"}
+            </button>
+
+          </div>
+
+          <div className="trip-overview">
+
+            <div className="overview-card">
+
+              <h3>Duration</h3>
+
+              <h2>
+                {trip.days}
+              </h2>
+
+              <span>Days</span>
+
+            </div>
+
+            <div className="overview-card">
+
+              <h3>Budget</h3>
+
+              <h2>
+                {trip.budget}
+              </h2>
+
+              <span>Preference</span>
+
+            </div>
+
+            <div className="overview-card">
+
+              <h3>Interests</h3>
+
+              <h2>
+                {
+                  trip.interests
+                }
+              </h2>
+
+              <span>
+                Travel Style
+              </span>
+
+            </div>
+
+          </div>
+
+          <div className="timeline-container">
+
+            {trip.itinerary.map(
+              (day, dayIndex) => (
+                <div
+                  key={day.day}
+                  className="day-card"
+                >
+
+                  <div className="day-header">
+
+                    <h2>
+                      Day {day.day}
+                    </h2>
+
+                    <div className="day-actions">
+
+                      <button
+                        className="secondary-btn"
+                        onClick={() =>
+                          addActivity(
+                            dayIndex
+                          )
                         }
                       >
-                        <input
-                          value={
-                            activity
+                        Add Activity
+                      </button>
+
+                      <button
+                        className="primary-btn"
+                        onClick={() =>
+                          regenerateDay(
+                            dayIndex
+                          )
+                        }
+                      >
+                        Regenerate
+                      </button>
+
+                    </div>
+
+                  </div>
+
+                  <div className="activity-list">
+
+                    {day.activities.map(
+                      (
+                        activity,
+                        activityIndex
+                      ) => (
+                        <div
+                          key={
+                            activityIndex
                           }
-                          onChange={(
-                            e
-                          ) => {
-                            const updated =
-                              {
-                                ...trip,
-                              };
-
-                            updated.itinerary[
-                              dayIndex
-                            ].activities[
-                              activityIndex
-                            ] =
-                              e.target.value;
-
-                            setTrip(
-                              updated
-                            );
-                          }}
-                        />
-
-                        <button
-                          onClick={() =>
-                            removeActivity(
-                              dayIndex,
-                              activityIndex
-                            )
-                          }
+                          className="activity-item"
                         >
-                          Remove
-                        </button>
-                      </li>
-                    )
-                  )}
-                </ul>
 
-                <button
-                  onClick={() =>
-                    addActivity(
-                      dayIndex
-                    )
-                  }
-                >
-                  Add Activity
-                </button>
+                          <input
+                            value={
+                              activity
+                            }
+                            onChange={(
+                              e
+                            ) => {
+                              const updated =
+                                {
+                                  ...trip,
+                                };
 
-                <button
-                  onClick={() =>
-                    regenerateDay(
-                      dayIndex
-                    )
-                  }
-                >
-                  Regenerate Day
-                </button>
-              </div>
-            )
-          )}
+                              updated.itinerary[
+                                dayIndex
+                              ]
+                                .activities[
+                                activityIndex
+                              ] =
+                                e.target.value;
 
-          <button
-            onClick={
-              saveChanges
-            }
-          >
-            {saving
-              ? "Saving..."
-              : "Save Changes"}
-          </button>
+                              setTrip(
+                                updated
+                              );
+                            }}
+                          />
+
+                          <button
+                            className="remove-btn"
+                            onClick={() =>
+                              removeActivity(
+                                dayIndex,
+                                activityIndex
+                              )
+                            }
+                          >
+                            ×
+                          </button>
+
+                        </div>
+                      )
+                    )}
+
+                  </div>
+
+                </div>
+              )
+            )}
+
+          </div>
+
         </div>
       </div>
     </div>

@@ -8,75 +8,119 @@ import HiddenGems from "../components/HiddenGems";
 function Dashboard() {
   return (
     <div className="layout">
-
       <Sidebar />
 
       <div className="main">
-
         <Navbar />
 
         <div className="content">
 
-          <section className="hero-card">
+          <section className="premium-hero">
 
-            <div>
+            <div className="hero-content">
+
+              <span className="hero-badge">
+                Intelligent Travel Platform
+              </span>
 
               <h1>
-                AI Travel Planner
+                Plan Extraordinary Journeys
               </h1>
 
               <p>
-                Generate complete AI-powered travel experiences with
-                itinerary planning, hotel recommendations, budget
-                estimation, hidden gems discovery, and smart travel
-                preparation tools.
+                Create AI-powered travel experiences with
+                personalized itineraries, hotel discovery,
+                budget intelligence and destination insights.
               </p>
+
+              <div className="hero-actions">
+
+                <button className="hero-btn-primary">
+                  Create New Trip
+                </button>
+
+                <button className="hero-btn-secondary">
+                  Explore Features
+                </button>
+
+              </div>
 
             </div>
 
-            <div className="hero-icon">
-              🌍
+            <div className="hero-globe">
+              ✦
             </div>
 
           </section>
 
+          <div className="stats-row">
+
+            <div className="glass-stat-card">
+              <h2>24+</h2>
+              <span>Destinations</span>
+            </div>
+
+            <div className="glass-stat-card">
+              <h2>AI</h2>
+              <span>Powered Planning</span>
+            </div>
+
+            <div className="glass-stat-card">
+              <h2>100%</h2>
+              <span>Personalized</span>
+            </div>
+
+          </div>
+
           <div className="dashboard-grid">
 
-            <div className="info-card">
+            <div className="feature-card">
+
+              <div className="feature-icon">
+                ◈
+              </div>
 
               <h3>
-                ✈️ Smart Itineraries
+                Smart Itineraries
               </h3>
 
               <p>
-                Generate day-by-day AI-powered travel plans tailored
-                to your destination and interests.
+                Dynamic day-wise travel planning generated
+                using AI recommendations.
               </p>
 
             </div>
 
-            <div className="info-card">
+            <div className="feature-card">
+
+              <div className="feature-icon">
+                ◉
+              </div>
 
               <h3>
-                💰 Budget Analysis
+                Budget Intelligence
               </h3>
 
               <p>
-                Instantly estimate accommodation, food, activity,
-                and transportation costs.
+                Cost estimation for hotels, food,
+                transportation and activities.
               </p>
 
             </div>
 
-            <div className="info-card">
+            <div className="feature-card">
+
+              <div className="feature-icon">
+                ✧
+              </div>
 
               <h3>
-                🏨 Hotel Discovery
+                Hotel Discovery
               </h3>
 
               <p>
-                Find suitable hotels based on budget preferences
-                and traveler recommendations.
+                Find accommodation options aligned
+                with your travel style and budget.
               </p>
 
             </div>
@@ -89,7 +133,6 @@ function Dashboard() {
               marginTop: "30px",
             }}
           >
-
             <TravelReadiness
               destination="Tokyo"
               days={5}
@@ -100,13 +143,10 @@ function Dashboard() {
             <PackingChecklist />
 
             <HiddenGems />
-
           </div>
 
         </div>
-
       </div>
-
     </div>
   );
 }
